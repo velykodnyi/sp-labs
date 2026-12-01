@@ -1,0 +1,21 @@
+set pagination off
+break main
+break 16
+break 31
+run
+info frame
+info args
+info registers rdi rsi
+x/2gx $rbp
+info symbol *(long *)($rbp + 8)
+disassemble main
+continue
+print i
+print v
+print sum
+x/2i $pc
+delete 2
+continue
+info registers rax
+x/3i $pc
+continue

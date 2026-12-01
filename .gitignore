@@ -1,0 +1,28 @@
+# build output
+p1/argstat_printf
+p1/argstat_write
+p1/argstat_syscall
+p3/procman
+p3/worker
+p3/ipcbench
+p4/test_alloc
+p4/bench
+p4/traverse
+p5/kvtest
+p5/kvtest_tsan
+p5/deadlock
+p5/deadlock_fixed
+p6/sandbox
+p6/sandbox_noproc
+p6/kvfill
+p7/kvserver
+p7/kvlat
+p8/httpkv
+p9/node
+*.o
+__pycache__/
+.DS_Store
+# measurement output belongs in ../pN/out
+*.txt
+!p1/gdb.txt
+p6/measurements/
