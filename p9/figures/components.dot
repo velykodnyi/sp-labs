@@ -1,0 +1,24 @@
+digraph node_a {
+    rankdir=TB; nodesep=0.35; ranksep=0.45;
+    node [fontname="DejaVu Sans", fontsize=11, shape=box, style=rounded];
+    edge [fontname="DejaVu Sans", fontsize=9];
+    procman [label="супервізор procman (ПР 3)\nзапуск / перезапуск / зупинка"];
+    client [label="клієнт curl\nGET/PUT /key/k, /status"];
+    subgraph cluster_a {
+        label="вузол A, 127.0.0.11:9001"; fontname="DejaVu Sans"; fontsize=11;
+        accept [label="приймання: потік на з'єднання\nHTTP або RPC за першим словом"];
+        state [label="стан під одним м'ютексом:\nтермін, голос, роль, індекси"];
+        peers [label="2 потоки зв'язку з сусідами\nAPPEND / VOTE / PING кожні Δ"];
+        tick [label="перевірка кожні Δ/4:\nпідозра 2Δ, смерть 5Δ, вибори"];
+        wal [label="журнал data/A.wal\nіндекс, термін, ключ, значення, хеш", shape=cylinder];
+        kv [label="сховище kv.c (ПР 5)\nзастосовані записи"];
+    }
+    others [label="вузли B, C"];
+    procman -> accept [label="fork + exec", style=dashed];
+    client -> accept;
+    accept -> state; peers -> state; tick -> state;
+    state -> wal [label="дописати + fdatasync"];
+    state -> kv [label="фіксація"];
+    peers -> others [label="RPC TCP"];
+    others -> accept [label="RPC TCP"];
+}
